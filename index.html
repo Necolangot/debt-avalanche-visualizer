@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debt Avalanche Visualizer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Debt Avalanche Simulator</h1>
+
+    <div class="controls">
+        <label>Extra Monthly Budget: $<input type="number" id="extraBudget" value="1000"></label>
+        <label>Simulation Years: <input type="number" id="years" value="5"></label>
+        <button id="runSimulation">Run Simulation</button>
+    </div>
+
+    <canvas id="debtChart" width="800" height="400"></canvas>
+    <canvas id="netWorthChart" width="800" height="400"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
