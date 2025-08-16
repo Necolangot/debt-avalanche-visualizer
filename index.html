@@ -2,22 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Debt Avalanche Visualizer</title>
+    <title>Debt Avalanche Simulator</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        canvas { max-width: 700px; margin-bottom: 40px; }
+        button { padding: 10px 20px; font-size: 16px; }
+    </style>
 </head>
 <body>
     <h1>Debt Avalanche Simulator</h1>
 
-    <div class="controls">
-        <label>Extra Monthly Budget: $<input type="number" id="extraBudget" value="1000"></label>
-        <label>Simulation Years: <input type="number" id="years" value="5"></label>
-        <button id="runSimulation">Run Simulation</button>
+    <div>
+        <h3>Monthly Extra Budget</h3>
+        <input type="number" id="extraBudgetInput" value="1000">
     </div>
 
-    <canvas id="debtChart" width="800" height="400"></canvas>
-    <canvas id="netWorthChart" width="800" height="400"></canvas>
+    <div>
+        <h3>Debts</h3>
+        <div id="debtsContainer">
+            <div class="debtRow">
+                Balance: <input type="number" class="balance" value="12000">
+                APR (%): <input type="number" class="apr" value="8">
+                Min Payment: <input type="number" class="minp" value="276">
+                <button class="removeDebt">Remove</button>
+            </div>
+        </div>
+        <button id="addDebtBtn">Add Debt</button>
+    </div>
 
-    <script src="script.js"></script>
+    <button id="runBtn">Run Simulation</button>
+
+    <h2>Net Worth Over Time</h2>
+    <canvas id="netWorthChart"></canvas>
+
+    <h2>Debt Balances</h2>
+    <canvas id="debtChart"></canvas>
 </body>
 </html>
